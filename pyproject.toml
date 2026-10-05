@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imputebench"
+version = "0.1.0"
+description = "Benchmark de técnicas de imputação com simulação de MCAR, MAR e MNAR, ranking e trade-off tempo × acurácia."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+lightgbm = ["lightgbm>=4.0"]
+softimpute = ["fancyimpute>=0.7"]
+vae = ["torch>=2.0"]
+all = ["lightgbm>=4.0", "fancyimpute>=0.7", "torch>=2.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+imputebench = "imputebench.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
